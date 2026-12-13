@@ -14,6 +14,7 @@ final class NotchPanel: NSPanel {
     private let screenFrame: NSRect
     private var tracker: MouseTracker?
     private var scrollMonitor: Any?
+    private var clickMonitors: [Any] = []
 
     private var swipeDistance: CGFloat = 0
     private let swipeThreshold: CGFloat = 60
@@ -71,6 +72,19 @@ final class NotchPanel: NSPanel {
             self?.mouseMoved(to: point)
         }
         tracker?.start()
+        
+        let clicks: NSEvent.EventTypeMask = [.leftMouseDown, .rightMouseDown]
+        
+        if let monitor = NSEvent.addGlobalMonitorForEvents(matching: clicks, handler: { [weak self] _ in self?.clickedSomewhere()
+        }) {
+            clickMonitors.append(monitor)
+        }
+        
+        if let monitor = NSEvent.addLocalMonitorForEvents(matching: clicks, handler: { [weak self] event in self?.clickedSomewhere()
+        return event
+        }) {
+            clickMonitors.append(monitor)
+        }
 
         scrollMonitor = NSEvent.addLocalMonitorForEvents(matching: .scrollWheel) { [weak self] event in
             self?.handleScroll(event)
@@ -87,6 +101,10 @@ final class NotchPanel: NSPanel {
             NSEvent.removeMonitor(scrollMonitor)
         }
         scrollMonitor = nil
+        for monitor in clickMonitors{
+            NSEvent.removeMonitor(monitor)
+        }
+        clickMonitors.removeAll()
         super.close()
     }
 
@@ -99,10 +117,14 @@ final class NotchPanel: NSPanel {
             state.isHovering = isOverIsland
         }
         
-        if !isOverIsland && state.isExpanded{
-            withAnimation(.spring(response: 0.4, dampingFraction: 0.75)){
-                state.isExpanded = !state.isExpanded
-            }
+        
+    }
+    
+    private func clickedSomewhere(){
+        guard state.isExpanded else {return}
+        guard !islandRect().contains(NSEvent.mouseLocation) else { return }
+        withAnimation(.spring(response: 0.4, dampingFraction: 0.75)){
+            state.isExpanded = false
         }
     }
 
