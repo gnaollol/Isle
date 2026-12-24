@@ -13,7 +13,7 @@ struct NowPlayingView: View {
     var body: some View {
         VStack(spacing: 14) {
             HStack(spacing: 14) {
-                ArtworkView(image: music.artwork, cornerRadius: 12)
+                VinylView(image: music.artwork, isPlaying: music.isPlaying)
                     .frame(width: 56, height: 56)
 
                 VStack(alignment: .leading, spacing: 3) {
