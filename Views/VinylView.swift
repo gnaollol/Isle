@@ -10,10 +10,30 @@ import SwiftUI
 struct VinylView: View {
     let image: NSImage?
     let isPlaying: Bool
+    private let degreesPerSecond: Double = 60
+    @State private var turned: Double = 0
+    @State private var playStarted = Date()
+    
+    
 
     var body: some View {
-        record
-    }
+        TimelineView(.animation(paused: !isPlaying)) { context in
+                let playing = isPlaying
+                    ? context.date.timeIntervalSince(playStarted) * degreesPerSecond
+                    : 0
+                record
+                    .rotationEffect(.degrees(turned + playing))
+            }
+            .onChange(of: isPlaying) { _, nowPlaying in
+                if nowPlaying {
+                    playStarted = .now
+                } else {
+                    turned += Date.now.timeIntervalSince(playStarted) * degreesPerSecond
+                }
+            }
+        }
+
+
 
     private var record: some View {
         GeometryReader { geo in
