@@ -37,7 +37,8 @@ struct IslandView: View {
                 CompactActivityView(
                     music: music,
                     notchWidth: state.closedSize.width,
-                    height: state.closedSize.height
+                    height: state.closedSize.height,
+                    spinsArtwork: state.appearance.spinsArtwork
                 )
                 .frame(width: state.compactSize.width, height: state.closedSize.height)
                 .opacity(showsCompact ? 1 : 0)

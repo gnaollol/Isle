@@ -43,6 +43,11 @@ struct SettingsView: View {
                 Text("Rounded shape, recommended for desktop use. IN PROGRESS! ")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+
+                Toggle("Spinning vinyl", isOn: $appearance.spinsArtwork)
+                Text("Shows the album cover as a record that turns while music plays.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
             Section("Media") {

@@ -9,12 +9,19 @@ import SwiftUI
 
 struct NowPlayingView: View {
     let music: MusicController
+    let spinsArtwork: Bool
 
     var body: some View {
         VStack(spacing: 14) {
             HStack(spacing: 14) {
-                VinylView(image: music.artwork, isPlaying: music.isPlaying)
-                    .frame(width: 56, height: 56)
+                Group {
+                    if spinsArtwork {
+                        VinylView(image: music.artwork, isPlaying: music.isPlaying)
+                    } else {
+                        ArtworkView(image: music.artwork, cornerRadius: 12)
+                    }
+                }
+                .frame(width: 56, height: 56)
 
                 VStack(alignment: .leading, spacing: 3) {
                     Text(music.title ?? "Nothing playing")

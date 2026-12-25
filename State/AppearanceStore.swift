@@ -13,4 +13,8 @@ final class AppearanceStore {
     var usesPill = UserDefaults.standard.bool(forKey: SettingsKeys.usesPill) {
         didSet { UserDefaults.standard.set(usesPill, forKey: SettingsKeys.usesPill) }
     }
+    
+    var spinsArtwork = UserDefaults.standard.bool(forKey: SettingsKeys.spinsArtwork) {
+        didSet { UserDefaults.standard.set(spinsArtwork, forKey: SettingsKeys.spinsArtwork) }
+    }
 }

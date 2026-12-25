@@ -42,7 +42,7 @@ struct ExpandedIslandView: View {
     private func widget(for page: IslandPage) -> some View {
         switch page {
         case .music:
-            NowPlayingView(music: music)
+            NowPlayingView(music: music, spinsArtwork: state.appearance.spinsArtwork)
         case .calendar:
             UpNextWidget(calendar: calendar)
         case .notepad:

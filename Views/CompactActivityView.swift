@@ -10,11 +10,18 @@ struct CompactActivityView: View {
     let music: MusicController
     let notchWidth: CGFloat
     let height: CGFloat
+    let spinsArtwork: Bool
     
     var body: some View{
         HStack(spacing: 0){
-            ArtworkView(image: music.artwork, cornerRadius: 6)
-                .frame(width: height - 10, height: height - 10)
+            Group {
+                if spinsArtwork {
+                    VinylView(image: music.artwork, isPlaying: music.isPlaying)
+                } else {
+                    ArtworkView(image: music.artwork, cornerRadius: 6)
+                }
+            }
+            .frame(width: height - 10, height: height - 10)
             
             Spacer(minLength: notchWidth)
             

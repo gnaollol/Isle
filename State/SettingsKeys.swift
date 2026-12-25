@@ -12,4 +12,5 @@ enum SettingsKeys{
     static let stickersEnabled = "stickersEnabled"
     static let stickerScale = "stickerScale"
     static let usesPill = "usesPill"
+    static let spinsArtwork = "spinsArtwork"
 }
